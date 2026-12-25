@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7657ff">
+  <title>Hello, World!</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: #fff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #ff5d8f, #ffb347 38%, #8c63ff 72%, #38c9d8);
+    }
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      width: 18rem;
+      height: 18rem;
+      border-radius: 50%;
+      background: #ffffff24;
+      filter: blur(2px);
+      animation: float 8s ease-in-out infinite alternate;
+    }
+    body::before { top: -7rem; left: -5rem; }
+    body::after { right: -6rem; bottom: -8rem; width: 24rem; height: 24rem; animation-delay: -4s; }
+    main {
+      position: relative;
+      z-index: 1;
+      width: min(90vw, 720px);
+      padding: clamp(2.5rem, 8vw, 5rem) 2rem;
+      text-align: center;
+      border: 1px solid #ffffff70;
+      border-radius: 2rem;
+      background: #ffffff20;
+      box-shadow: 0 24px 70px #45267a40;
+      backdrop-filter: blur(14px);
+      animation: arrive 700ms cubic-bezier(.2,.8,.2,1) both;
+    }
+    .sparkle { font-size: clamp(2.5rem, 8vw, 4rem); animation: twinkle 2s ease-in-out infinite; }
+    h1 {
+      margin: .3em 0 .2em;
+      font-size: clamp(3rem, 11vw, 6.5rem);
+      line-height: 1;
+      letter-spacing: -.065em;
+      text-shadow: 0 5px 22px #492b7140;
+    }
+    h1 span {
+      color: #fff4a6;
+      background: linear-gradient(90deg, #fff4a6, #fff, #c9fff6);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p { margin: 1.2rem 0 0; font-size: clamp(1rem, 3vw, 1.25rem); color: #ffffffed; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+    @keyframes float { to { transform: translate(25px, 30px) scale(1.08); } }
+    @keyframes twinkle { 50% { transform: rotate(12deg) scale(1.15); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="sparkle" aria-hidden="true">✦</div>
+    <h1>Hello, <span>World!</span></h1>
+    <p>A little color makes every beginning brighter.</p>
+  </main>
+</body>
+</html>
